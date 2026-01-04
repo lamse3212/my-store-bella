@@ -1,0 +1,448 @@
+/* ------------------------------------ */
+/* 1. Global Reset and Variables */
+/* ------------------------------------ */
+:root {
+    /* Color Palette - Default Light/Reference */
+    --primary-color: #007BFF; /* Professional Blue */
+    --secondary-color: #6C757D; /* Gray for subtle elements */
+    --hover-color: #0056b3; /* Darker blue for hover */
+    
+    /* Typography */
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    
+    /* Transition */
+    --transition-speed: 0.3s;
+}
+
+/* ------------------------------------ */
+/* DARK MODE DEFAULT STYLES */
+/* ------------------------------------ */
+/* These variables now define the default loaded state (Dark Mode) */
+body {
+    /* Dark Mode Theme */
+    --text-color: #F8F9FA; /* Light text */
+    --bg-light: #343A40; /* Darker background */
+    --bg-main: #212529; /* Main content dark background */
+    --border-color: #495057; /* Dark border color */
+
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-light);
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+}
+
+/* Note: The 'light-mode' class is removed as requested, keeping only dark mode styling */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* ------------------------------------ */
+/* 2. Header and Navigation (Flexbox) */
+/* ------------------------------------ */
+header {
+    background: var(--bg-main);
+    color: var(--primary-color);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid var(--primary-color);
+}
+
+header h1 {
+    font-size: 1.8rem;
+}
+
+nav ul {
+    list-style: none;
+    display: flex; /* Flexbox for horizontal navigation */
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--text-color);
+    padding: 0.5rem 1rem;
+    display: block;
+    transition: color var(--transition-speed), background-color var(--transition-speed);
+    border-radius: 4px;
+}
+
+nav ul li a:hover {
+    color: white;
+    background-color: var(--primary-color);
+}
+
+#cart-info a {
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--primary-color);
+    transition: color var(--transition-speed);
+}
+#cart-info a:hover {
+    color: var(--hover-color);
+}
+
+/* ------------------------------------ */
+/* 3. Main Content and Utility Bar */
+/* ------------------------------------ */
+main {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 5%;
+}
+
+h2 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 0.5rem;
+}
+
+.utility-bar {
+    display: flex;
+    justify-content: flex-start; /* Only greeting remains */
+    align-items: center;
+    margin-bottom: 2rem;
+    padding: 1rem;
+    background-color: var(--bg-main);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+/* ------------------------------------ */
+/* 4. Products Page (CSS Grid) */
+/* ------------------------------------ */
+#product-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.product-details {
+    padding: 1rem;
+}
+
+.product-details h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.price {
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #4CAF50; /* Green color for price */
+    margin-bottom: 1rem;
+}
+
+/* --- ADD TO CART BUTTON STYLE (Option 1: Classic Branded) --- */
+.add-to-cart {
+    background-color: var(--primary-color);
+    color: white;
+    font-weight: 600; 
+    text-transform: uppercase;
+    border: none;
+    padding: 0.8rem 1.5rem; 
+    border-radius: 6px; 
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 1rem;
+    transition: background-color var(--transition-speed), transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3); 
+}
+
+.add-to-cart:hover {
+    background-color: var(--hover-color);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 10px rgba(0, 123, 255, 0.4); 
+}
+
+.add-to-cart:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
+
+/* ------------------------------------ */
+/* 5. Shopping Cart Page Styling */
+/* ------------------------------------ */
+#cart-items-container {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+}
+
+.cart-item-details {
+    flex-grow: 1;
+    margin-left: 15px;
+}
+
+.item-name {
+    font-weight: bold;
+    color: var(--primary-color);
+}
+
+.item-price {
+    font-weight: 500;
+    color: #4CAF50;
+    margin-top: 5px;
+}
+
+.remove-item {
+    background-color: #DC3545; /* Red for deletion */
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color var(--transition-speed);
+}
+
+.remove-item:hover {
+    background-color: #C82333;
+}
+
+#cart-summary {
+    max-width: 400px;
+    margin-left: auto;
+    padding: 20px;
+    background-color: var(--bg-main);
+    border: 2px solid var(--primary-color);
+    border-radius: 8px;
+}
+
+#cart-summary p {
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+.total-price {
+    font-size: 1.4rem !important;
+    font-weight: bold;
+    color: var(--primary-color);
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+    margin-top: 10px;
+}
+
+#checkout-button {
+    background-color: #28A745; /* Green for success/checkout */
+    color: white;
+    font-weight: bold;
+    border: none;
+    padding: 1rem 1.5rem;
+    border-radius: 6px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 15px;
+    transition: background-color var(--transition-speed);
+}
+
+#checkout-button:hover {
+    background-color: #218838;
+}
+
+/* ------------------------------------ */
+/* 6. Contact Form Styling (unchanged) */
+/* ------------------------------------ */
+#contactForm {
+    max-width: 600px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+}
+
+fieldset {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+legend {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: var(--bg-light); 
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: var(--font-family);
+    transition: border-color var(--transition-speed);
+}
+
+input:focus,
+textarea:focus {
+    border-color: var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.error-message {
+    color: #DC3545; /* Red for errors */
+    font-size: 0.85rem;
+    display: block;
+    height: 1.2em;
+}
+
+/* Contact form submit button */
+#contactForm button[type="submit"] {
+    display: block;
+    padding: 1rem 2rem;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    margin-top: 1.5rem;
+    transition: background-color var(--transition-speed);
+}
+
+#contactForm button[type="submit"]:hover {
+    background-color: var(--hover-color);
+}
+
+/* ------------------------------------ */
+/* 7. Footer (unchanged) */
+/* ------------------------------------ */
+footer {
+    text-align: center;
+    padding: 1rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--border-color);
+    background-color: var(--bg-main);
+    font-size: 0.9rem;
+    color: var(--secondary-color);
+}
+
+/* ------------------------------------ */
+/* 8. Responsive Adjustments (unchanged) */
+/* ------------------------------------ */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    header nav {
+        margin: 1rem 0;
+        width: 100%;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav ul li a {
+        padding: 0.5rem 0;
+        text-align: center;
+    }
+
+    #cart-info {
+        margin-top: 0.5rem;
+    }
+
+    .utility-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #product-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    .cart-item-details {
+        margin: 10px 0;
+    }
+}
+
+/* --- Option 1: Classic Branded (Enhancing the original style) --- */
+.add-to-cart {
+    /* Base Appearance */
+    background-color: var(--primary-color); /* Blue brand color */
+    color: white; /* Contrast text */
+    font-weight: 600; /* Bolder text */
+    text-transform: uppercase;
+    
+    /* Layout and Spacing */
+    border: none;
+    padding: 0.8rem 1.5rem; /* Slightly larger padding */
+    border-radius: 6px; /* Slightly more rounded corners */
+    cursor: pointer;
+    width: 100%;
+    margin-top: 1rem;
+    font-size: 1rem;
+    
+    /* Hover/Transition */
+    transition: background-color var(--transition-speed), transform 0.1s ease;
+    box-shadow: 0 4px 6px rgba(0, 123, 255, 0.3); /* Subtle shadow lift */
+}
+
+.add-to-cart:hover {
+    background-color: var(--hover-color); /* Darker blue on hover */
+    transform: translateY(-2px); /* Slight lift for physical feel */
+    box-shadow: 0 6px 10px rgba(0, 123, 255, 0.4); 
+}
+
+.add-to-cart:active {
+    transform: translateY(0); /* Press down on click */
+    box-shadow: 0 2px 4px rgba(0, 123, 255, 0.2);
+}
